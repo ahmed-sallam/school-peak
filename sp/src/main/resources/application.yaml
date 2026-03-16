@@ -1,3 +1,6 @@
 spring:
   application:
     name: School Peak
+  docker:
+    compose:
+      enabled: false
