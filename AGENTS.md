@@ -234,3 +234,6 @@ import { formatDate } from "@/lib/utils";
 8. **Apply "Modern Enterprise" aesthetic** with brand colors
 9. **API versioning**: Prefix all API routes with `/api/v1/`
 10. **Write clean, maintainable code** with meaningful variable names
+
+
+* Use schema per tenant 

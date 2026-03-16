@@ -69,7 +69,7 @@ Since this is a corporate site, it must be "found" easily:
 * **Consistency**: Keep all new code and modifications consistent with the existing design, patterns, and conventions found in the codebase.
 * **Simplisity**: Keep the code simple and easy to understand.
 * Apply best UI/Ux to make our product easy to use , More value, beautiful look.
-
+* Use schema per tenant 
 ## 📝 Coding Standards
 
 - Follow Java best practices.
