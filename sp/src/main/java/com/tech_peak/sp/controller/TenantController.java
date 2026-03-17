@@ -1,5 +1,6 @@
 package com.tech_peak.sp.controller;
 
+import com.tech_peak.sp.annotation.Auditable;
 import com.tech_peak.sp.dto.ApiResponse;
 import com.tech_peak.sp.dto.tenant.*;
 import com.tech_peak.sp.service.TenantService;
@@ -25,6 +26,7 @@ public class TenantController {
 
     @PostMapping
     @PreAuthorize("hasRole('SUPER_ADMIN') or hasRole('ADMIN')")
+    @Auditable(action = "CREATE", entityType = "Tenant")
     @Operation(summary = "Create Tenant", description = "Create a new tenant with automatic schema provisioning")
     public ResponseEntity<ApiResponse<TenantResponse>> createTenant(@Valid @RequestBody CreateTenantRequest request) {
         TenantResponse response = tenantService.createTenant(request);
@@ -49,6 +51,7 @@ public class TenantController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('SUPER_ADMIN') or hasRole('ADMIN')")
+    @Auditable(action = "UPDATE", entityType = "Tenant")
     @Operation(summary = "Update Tenant", description = "Update tenant configuration")
     public ResponseEntity<ApiResponse<TenantResponse>> updateTenant(
             @PathVariable UUID id,
@@ -59,6 +62,7 @@ public class TenantController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @Auditable(action = "DELETE", entityType = "Tenant")
     @Operation(summary = "Delete Tenant", description = "Soft delete a tenant")
     public ResponseEntity<ApiResponse<Void>> deleteTenant(@PathVariable UUID id) {
         tenantService.deleteTenant(id);
@@ -67,6 +71,7 @@ public class TenantController {
 
     @PatchMapping("/{id}/status")
     @PreAuthorize("hasRole('SUPER_ADMIN') or hasRole('ADMIN')")
+    @Auditable(action = "STATUS_CHANGE", entityType = "Tenant")
     @Operation(summary = "Update Status", description = "Update tenant status")
     public ResponseEntity<ApiResponse<TenantResponse>> updateStatus(
             @PathVariable UUID id,
