@@ -35,7 +35,7 @@ class SchemaProvisioningServiceTest {
         @DisplayName("Should create schema successfully")
         void shouldCreateSchemaSuccessfully() {
             when(entityManager.createNativeQuery(anyString())).thenReturn(query);
-            doNothing().when(query).executeUpdate();
+            when(query.executeUpdate()).thenReturn(0);
 
             schemaProvisioningService.createTenantSchema("tenant_test");
 
@@ -51,7 +51,7 @@ class SchemaProvisioningServiceTest {
         @DisplayName("Should drop schema successfully")
         void shouldDropSchemaSuccessfully() {
             when(entityManager.createNativeQuery(anyString())).thenReturn(query);
-            doNothing().when(query).executeUpdate();
+            when(query.executeUpdate()).thenReturn(0);
 
             schemaProvisioningService.dropTenantSchema("tenant_test");
 

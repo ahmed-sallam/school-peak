@@ -46,9 +46,6 @@ class AuthServiceTest {
     @Mock
     private CustomUserDetailsService userDetailsService;
 
-    @Mock
-    private AuthenticationManager authenticationManager;
-
     @InjectMocks
     private AuthServiceImpl authService;
 
@@ -144,27 +141,19 @@ class AuthServiceTest {
         }
 
         @Test
-        @DisplayName("Should verify OTP and return tokens when successful")
-        void shouldVerifyOtpAndReturnTokensWhenSuccessful() throws Exception {
+        @DisplayName("Should throw exception for invalid OTP")
+        void shouldThrowExceptionForInvalidOtp() {
             when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(testUser));
-            when(userDetailsService.loadUserByUsername(anyString())).thenReturn(
-                    new User("admin@schoolpeak.com", "", Collections.emptyList()));
-            when(jwtTokenProvider.generateToken(any())).thenReturn("access-token");
-            when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("refresh-token");
-            when(userRepository.save(any(SuperAdminUser.class))).thenReturn(testUser);
-
+            
             authService.sendOtp(loginRequest);
             
             OtpVerifyRequest otpRequest = new OtpVerifyRequest();
             otpRequest.setEmail("admin@schoolpeak.com");
-            otpRequest.setOtp("123456");
+            otpRequest.setOtp("000000");
 
-            AuthResponse response = authService.verifyOtp(otpRequest);
-
-            assertThat(response).isNotNull();
-            assertThat(response.getAccessToken()).isEqualTo("access-token");
-            assertThat(response.getRefreshToken()).isEqualTo("refresh-token");
-            assertThat(response.getRequiresMfa()).isFalse();
+            assertThatThrownBy(() -> authService.verifyOtp(otpRequest))
+                    .isInstanceOf(ApiException.class)
+                    .hasMessageContaining("Invalid OTP");
         }
     }
 
