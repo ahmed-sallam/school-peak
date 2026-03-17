@@ -59,12 +59,10 @@ public class Tenant extends BaseEntity {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "enabled_modules", columnDefinition = "jsonb")
-    @Builder.Default
     private List<String> enabledModules = new ArrayList<>();
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    @Builder.Default
     private Map<String, Object> settings = new HashMap<>();
 
     @Column(name = "is_deleted")
