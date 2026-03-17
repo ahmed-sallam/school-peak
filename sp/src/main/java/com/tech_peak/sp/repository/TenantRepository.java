@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -45,4 +46,12 @@ public interface TenantRepository extends JpaRepository<Tenant, UUID> {
     long countByStatus(TenantStatus status);
 
     long countByPlanType(PlanType planType);
+
+    long countByDeletedFalse();
+
+    @Query("SELECT COUNT(t) FROM Tenant t WHERE t.deleted = false AND t.createdAt >= :startDate")
+    long countNewTenantsSince(@Param("startDate") java.time.Instant startDate);
+
+    @Query("SELECT t.planType, COUNT(t) FROM Tenant t WHERE t.deleted = false GROUP BY t.planType")
+    List<Object[]> countByPlanTypeGrouped();
 }
